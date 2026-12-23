@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/logo.png" alt="Kodi DRM Passthrough logo" width="128">
+  <img src="https://github.com/nithingowda/Kodi-DRM-Passthrough-for-Dispatcharr/blob/main/logo.png" alt="Kodi DRM Passthrough logo" width="128">
 </p>
 
 # Kodi DRM Passthrough for Dispatcharr
