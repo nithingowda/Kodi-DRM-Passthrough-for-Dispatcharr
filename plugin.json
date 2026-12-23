@@ -1,0 +1,44 @@
+{
+  "manifest_version": 1,
+  "name": "Kodi DRM Passthrough for Dispatcharr",
+  "version": "2.0.0",
+  "description": "Adds the provider's #KODIPROP lines to Dispatcharr's own M3U links (/output/m3u and get.php), for DRM channels that use the Redirect stream profile.",
+  "author": "Nithin Gowda",
+  "capabilities": ["background_tasks"],
+  "fields": [
+    {
+      "id": "about",
+      "label": "How to use",
+      "type": "info",
+      "description": "Keep using your normal Dispatcharr M3U link. For each DRM channel, put the DRM stream first and set its stream profile to Redirect. Those channel changes apply the next time a player loads the playlist."
+    }
+  ],
+  "actions": [
+    {
+      "id": "run_hook",
+      "label": "Run",
+      "description": "Starts adding DRM tags to your M3U links. Also reads the latest tags from your downloaded playlists.",
+      "button_label": "Run",
+      "button_variant": "filled",
+      "button_color": "green"
+    },
+    {
+      "id": "stop_hook",
+      "label": "Stop",
+      "description": "Stops adding DRM tags, so players get Dispatcharr's normal playlist. Stays stopped until you press Run, even after a restart.",
+      "button_label": "Stop",
+      "button_variant": "filled",
+      "button_color": "red"
+    },
+    {
+      "id": "update_tags",
+      "label": "Update DRM tags (optional)",
+      "description": "Reads the tags from your downloaded playlists again. You rarely need this, because it runs by itself after every M3U refresh.",
+      "button_label": "Update DRM tags",
+      "button_variant": "outline",
+      "button_color": "blue",
+      "async": true,
+      "events": ["m3u_refresh"]
+    }
+  ]
+}
